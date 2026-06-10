@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Portal de Onboarding Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="auth-body">
+    
+    <button id="themeToggle" class="theme-toggle-btn auth-theme-toggle" title="Alternar Tema">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+
+    <div class="auth-container">
+        
+        <div class="auth-left">
+            <div class="auth-overlay"></div>
+            <img src="{{ url_for('static', path='login_dashboard.png') }}" alt="Dashboard Illustration" class="auth-illustration">
+            <div class="auth-welcome-text">
+                <h2>Onboarding Inteligente</h2>
+                <p>Otimize a integração de novos talentos na sua empresa usando o poder da inteligência artificial.</p>
+            </div>
+        </div>
+        
+        
+        <div class="auth-right">
+            <div class="auth-form-card">
+                <div class="auth-header">
+                    <div class="logo-area">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px; min-width: 24px;">
+                            <circle cx="12" cy="12" r="10" stroke="url(#gradLogo)" />
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="url(#gradLogo)" stroke="url(#gradLogo)" />
+                            <line x1="12" y1="2" x2="12" y2="4" stroke="var(--accent-secondary)" stroke-width="1.5" />
+                            <line x1="12" y1="20" x2="12" y2="22" stroke="var(--accent-secondary)" stroke-width="1.5" />
+                            <line x1="2" y1="12" x2="4" y2="12" stroke="var(--accent-secondary)" stroke-width="1.5" />
+                            <line x1="20" y1="12" x2="22" y2="12" stroke="var(--accent-secondary)" stroke-width="1.5" />
+                            <defs>
+                                <linearGradient id="gradLogo" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#2563eb"/>
+                                    <stop offset="1" stop-color="#3b82f6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <h1>Portal<span>Corporativo</span></h1>
+                    </div>
+                    <p class="subtitle">Bem-vindo de volta! Faça login para continuar.</p>
+                </div>
+
+                {% if error %}
+                    <div class="auth-alert alert-error">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <span>{{ error }}</span>
+                    </div>
+                {% endif %}
+
+                {% if success %}
+                    <div class="auth-alert alert-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>{{ success }}</span>
+                    </div>
+                {% endif %}
+
+                <form action="/login" method="POST" class="auth-form">
+                    <div class="input-group">
+                        <label for="username">Usuário</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input type="text" id="username" name="username" placeholder="Seu nome de usuário" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Senha</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <input type="password" id="password" name="password" placeholder="Sua senha de acesso" required autocomplete="current-password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span>Acessar o Painel</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Não tem uma conta administrativa? <a href="/register">Cadastre-se</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('themeToggle');
+            const sunIcon = themeToggle.querySelector('.sun-icon');
+            const moonIcon = themeToggle.querySelector('.moon-icon');
+
+            const applyThemeIcons = (theme) => {
+                if (theme === 'dark') {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                } else {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                }
+            };
+
+            const initTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            applyThemeIcons(initTheme);
+
+            themeToggle.addEventListener('click', () => {
+                const activeTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                applyThemeIcons(newTheme);
+            });
+        });
+    </script>
+</body>
+</html>

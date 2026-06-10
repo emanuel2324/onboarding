@@ -1,0 +1,37 @@
+# Ambientes Virtuais
+venv/
+.venv/
+env/
+ActiveState.yaml
+
+# Arquivos de Configuração / Segredos
+.env
+
+# Banco de Dados Local (SQLite)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configurações de IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*~
+
+# Arquivos de Sistema
+.DS_Store
+Thumbs.db
